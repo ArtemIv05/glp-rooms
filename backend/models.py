@@ -14,7 +14,7 @@ class Room(Base):
     capacity: Mapped[int] = mapped_column(Integer)
     location: Mapped[str | None] = mapped_column(String(200), nullable=True)
     has_projector: Mapped[bool] = mapped_column(Boolean, default=False)
-    equipment: Mapped[str | None] = mapped_column(String(400), nullable=True)  # CSV: "tv,wifi,whiteboard"
+    equipment: Mapped[str | None] = mapped_column(String(400), nullable=True)
 
     reservations = relationship("Reservation", back_populates="room", cascade="all, delete-orphan", lazy="noload")
 
