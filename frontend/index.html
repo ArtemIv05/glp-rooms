@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <title>GLP – Rezerwacje sal (MVP)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System rezerwacji sal</div>
+    <div class="backend">
+      <label>Backend URL:</label>
+      <input id="backendUrl" type="text" value="http://127.0.0.1:8000" />
+      <button id="btnPing">Ping</button>
+      <span id="pingResult"></span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Sale (Rooms)</h2>
+
+      <div class="form-row">
+        <input id="roomName" type="text" placeholder="Nazwa (np. Sala A)" />
+        <input id="roomCapacity" type="number" placeholder="Pojemność" min="1" />
+      </div>
+      <div class="form-row">
+        <input id="roomLocation" type="text" placeholder="Lokalizacja (np. Parter)" />
+        <label class="chk">
+          <input id="roomProj" type="checkbox" /> Projektor
+        </label>
+        <input id="roomEquip" type="text" placeholder='Wyposażenie (np. "wifi,tv")' />
+      </div>
+      <div class="form-row">
+        <button id="btnCreateRoom">+ Dodaj salę</button>
+        <button id="btnReloadRooms">Odśwież listę</button>
+      </div>
+
+      <div id="roomsList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Rezerwacje</h2>
+
+      <div class="form-row">
+        <input id="resRoomId" type="number" placeholder="ID sali" min="1" />
+        <input id="resTitle" type="text" placeholder="Tytuł spotkania" />
+      </div>
+
+      <div class="form-row">
+        <label>Start (local):</label>
+        <input id="resStart" type="datetime-local" />
+        <label>Koniec (local):</label>
+        <input id="resEnd" type="datetime-local" />
+      </div>
+
+      <div class="form-row">
+        <input id="resTz" type="text" value="Europe/Warsaw" />
+        <button id="btnCreateRes">+ Zarezerwuj</button>
+      </div>
+
+      <hr />
+      <div class="form-row">
+        <input id="listRoomId" type="number" placeholder="Filtr: ID sali (opcjonalnie)" min="1" />
+        <input id="listDay" type="date" />
+        <input id="listTz" type="text" value="Europe/Warsaw" />
+        <button id="btnListRes">Pokaż rezerwacje</button>
+      </div>
+
+      <div id="resList" class="list"></div>
+
+      <hr />
+      <div class="form-row">
+        <input id="delResId" type="number" placeholder="Usuń: ID rezerwacji" min="1" />
+        <button id="btnDelRes">Usuń rezerwację</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Dostępność sal</h2>
+
+      <div class="form-row">
+        <label>Start (local):</label>
+        <input id="avStart" type="datetime-local" />
+        <label>Koniec (local):</label>
+        <input id="avEnd" type="datetime-local" />
+      </div>
+
+      <div class="form-row">
+        <input id="avTz" type="text" value="Europe/Warsaw" />
+        <input id="avCap" type="number" placeholder="Min. pojemność (opcjonalnie)" min="1" />
+      </div>
+
+      <div class="form-row">
+        <label class="chk">
+          <input id="avProj" type="checkbox" /> Projektor wymagany
+        </label>
+        <input id="avEquip" type="text" placeholder='Wyposażenie (np. "wifi,tv")' />
+        <button id="btnCheckAvail">Sprawdź dostępność</button>
+      </div>
+
+      <div id="availList" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="toast"></span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
